@@ -159,13 +159,6 @@ fn create_linker(
 ) -> Result<Linker<StoreData>, Error> {
     let store = store.as_context();
     let mut linker = Linker::new(store.engine());
-    if store.data().wasi.is_some() {
-        linker.allow_shadowing(true);
-        wasmtime_wasi::p1::add_to_linker_async(&mut linker, |s: &mut StoreData| {
-            s.wasi.as_mut().unwrap()
-        })
-        .map_err(|err| Error::Term(Box::new(err.to_string())))?;
-    }
 
     link_imports(store.engine(), &mut linker, imports, callback_pid)?;
     Ok(linker)

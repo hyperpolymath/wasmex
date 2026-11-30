@@ -27,7 +27,6 @@ defmodule Wasmex.MixProject do
   # Run "mix help deps" to learn about dependencies.
   defp deps do
     [
-      {:rustler_precompiled, "~> 0.10.1"},
       {:rustler, "~> 0.38"},
       {:ex_doc, "~> 0.40.5", only: [:dev, :test]},
       {:credo, "~> 1.7.19", only: [:dev, :test], runtime: false}
@@ -51,7 +50,6 @@ defmodule Wasmex.MixProject do
         native/wasmex/Cargo.*
         native/wasmex/README.md
         native/wasmex/.cargo
-        checksum-Elixir.Wasmex.Native.exs
         .formatter.exs
         mix.exs
         README.md

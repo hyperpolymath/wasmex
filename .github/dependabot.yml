@@ -8,16 +8,14 @@ updates:
     github-actions:
       patterns:
       - "*"
-  reviewers:
-  - tessi
+  target-branch: snif-wasmtime-patched
 - package-ecosystem: mix
   directory: "/"
   schedule:
     interval: daily
     time: "04:00"
   open-pull-requests-limit: 10
-  reviewers:
-  - tessi
+  target-branch: snif-wasmtime-patched
 - package-ecosystem: cargo
   directory: "/native/wasmex"
   schedule:

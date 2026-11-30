@@ -18,8 +18,5 @@ crate-type = ["dylib"]
 rand = "0.10.4"
 rustler = { version = "0.39.0", features = ["big_integer", "serde"] }
 tokio = { version = "1.54.1", features = ["full"] }
-wasmtime = "51.0.0"
-wasmtime-wasi = "51.0.0"
-wasmtime-wasi-http = { version = "51.0.0", default-features = false, features = ["default-send-request", "p2"] }
+wasmtime = { version = "=51.0.0", default-features = false, features = ["async", "cranelift", "parallel-compilation", "runtime", "std", "wat"] }
 wat = "1.263.0"
-wit-parser = "0.263.0"

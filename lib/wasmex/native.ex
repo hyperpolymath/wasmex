@@ -1,36 +1,13 @@
 defmodule Wasmex.Native do
   @moduledoc false
 
-  mix_config = Mix.Project.config()
-  version = mix_config[:version]
-  github_url = mix_config[:package][:links]["GitHub"]
-
-  use RustlerPrecompiled,
-    otp_app: :wasmex,
-    base_url: "#{github_url}/releases/download/v#{version}",
-    version: version,
-    targets: ~w(
-      aarch64-apple-darwin
-      aarch64-apple-ios
-      aarch64-apple-ios-sim
-      aarch64-unknown-linux-gnu
-      aarch64-unknown-linux-musl
-      riscv64gc-unknown-linux-gnu
-      x86_64-apple-darwin
-      x86_64-apple-ios
-      x86_64-pc-windows-gnu
-      x86_64-pc-windows-msvc
-      x86_64-unknown-freebsd
-      x86_64-unknown-linux-gnu
-      x86_64-unknown-linux-musl
-    ),
-    force_build: System.get_env("WASMEX_BUILD") in ["1", "true"]
+  use Rustler, otp_app: :wasmex, crate: "wasmex"
 
   def malloc_trim(), do: error()
 
   def engine_new(_engine_config), do: error()
   def engine_precompile_module(_engine_resource, _bytes), do: error()
-  def engine_precompile_component(_engine_resource, _bytes), do: error()
+  def engine_precompile_component(_engine_resource, _bytes), do: {:error, :unsupported_in_snif_host}
 
   def module_compile(_store_or_caller_resource, _bytes), do: error()
   def module_exports(_module_resource), do: error()
@@ -96,30 +73,30 @@ defmodule Wasmex.Native do
   def memory_read_binary(_store_resource, _memory_resource, _index, _length, _from), do: error()
   def memory_write_binary(_store_resource, _memory_resource, _index, _binary, _from), do: error()
 
-  def pipe_new(), do: error()
-  def pipe_new_with_limit(_max_size), do: error()
-  def pipe_size(_pipe_resource), do: error()
-  def pipe_seek(_pipe_resource, _pos_from_start), do: error()
-  def pipe_read_binary(_pipe_resource), do: error()
-  def pipe_write_binary(_pipe_resource, _binary), do: error()
+  def pipe_new(), do: {:error, :unsupported_in_snif_host}
+  def pipe_new_with_limit(_max_size), do: {:error, :unsupported_in_snif_host}
+  def pipe_size(_pipe_resource), do: {:error, :unsupported_in_snif_host}
+  def pipe_seek(_pipe_resource, _pos_from_start), do: {:error, :unsupported_in_snif_host}
+  def pipe_read_binary(_pipe_resource), do: {:error, :unsupported_in_snif_host}
+  def pipe_write_binary(_pipe_resource, _binary), do: {:error, :unsupported_in_snif_host}
 
   def store_new(_store_limits, _engine_resource), do: error()
-  def store_new_wasi(_wasi_options, _store_limits, _engine_resource), do: error()
+  def store_new_wasi(_wasi_options, _store_limits, _engine_resource), do: {:error, :unsupported_in_snif_host}
 
-  def component_store_new(_store_limits, _engine_resource), do: error()
-  def component_store_new_wasi(_wasi_options, _store_limits, _engine_resource), do: error()
+  def component_store_new(_store_limits, _engine_resource), do: {:error, :unsupported_in_snif_host}
+  def component_store_new_wasi(_wasi_options, _store_limits, _engine_resource), do: {:error, :unsupported_in_snif_host}
 
   def store_or_caller_get_fuel(_store_or_caller_resource, _from), do: error()
   def store_or_caller_set_fuel(_store_or_caller_resource, _fuel, _from), do: error()
 
-  def component_new(_store, _component_bytes), do: error()
-  def component_serialize(_component), do: error()
-  def component_unsafe_deserialize(_bytes, _engine), do: error()
-  def component_unsafe_deserialize_file(_path, _engine), do: error()
-  def component_instance_new(_store, _component, _imports, _from), do: error()
+  def component_new(_store, _component_bytes), do: {:error, :unsupported_in_snif_host}
+  def component_serialize(_component), do: {:error, :unsupported_in_snif_host}
+  def component_unsafe_deserialize(_bytes, _engine), do: {:error, :unsupported_in_snif_host}
+  def component_unsafe_deserialize_file(_path, _engine), do: {:error, :unsupported_in_snif_host}
+  def component_instance_new(_store, _component, _imports, _from), do: {:error, :unsupported_in_snif_host}
 
   def component_instance_new_with_binary_byte_lists(_store, _component, _imports, _from),
-    do: error()
+    do: {:error, :unsupported_in_snif_host}
 
   def component_call_function(
         _store,
@@ -129,10 +106,10 @@ defmodule Wasmex.Native do
         _from,
         _timeout
       ),
-      do: error()
+      do: {:error, :unsupported_in_snif_host}
 
   def component_guest_resource_new(_store, _instance, _resource_path, _params, _from, _timeout),
-    do: error()
+    do: {:error, :unsupported_in_snif_host}
 
   def component_guest_resource_call(
         _resource,
@@ -142,7 +119,7 @@ defmodule Wasmex.Native do
         _from,
         _timeout
       ),
-      do: error()
+      do: {:error, :unsupported_in_snif_host}
 
   def component_guest_resource_call_static(
         _store,
@@ -154,18 +131,18 @@ defmodule Wasmex.Native do
         _from,
         _timeout
       ),
-      do: error()
+      do: {:error, :unsupported_in_snif_host}
 
-  def component_guest_resource_drop(_resource, _from, _timeout), do: error()
+  def component_guest_resource_drop(_resource, _from, _timeout), do: {:error, :unsupported_in_snif_host}
 
   def component_receive_callback_result(_token, _success, _result),
-    do: error()
+    do: {:error, :unsupported_in_snif_host}
 
-  def wit_exported_functions(_path, _wit), do: error()
-  def wit_component_server_metadata(_path, _wit), do: error()
-  def wit_exported_resources(_path, _wit, _world), do: error()
-  def wit_imported_resources(_path, _wit, _world), do: error()
-  def wit_imported_resources_from_path(_path, _world), do: error()
+  def wit_exported_functions(_path, _wit), do: {:error, :unsupported_in_snif_host}
+  def wit_component_server_metadata(_path, _wit), do: {:error, :unsupported_in_snif_host}
+  def wit_exported_resources(_path, _wit, _world), do: {:error, :unsupported_in_snif_host}
+  def wit_imported_resources(_path, _wit, _world), do: {:error, :unsupported_in_snif_host}
+  def wit_imported_resources_from_path(_path, _world), do: {:error, :unsupported_in_snif_host}
 
   def wat_to_wasm(_wat), do: error()
 

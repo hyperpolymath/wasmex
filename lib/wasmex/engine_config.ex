@@ -9,7 +9,7 @@ defmodule Wasmex.EngineConfig do
     * `:wasm_backtrace_details` - Whether or not backtraces in traps will parse debug info in the Wasm file to have filename/line number information. This defaults to `false`.
     * `:debug_info` - Configures whether DWARF debug information will be emitted during compilation. This defaults to `false`.
     * `:memory64` - Whether or not to use 64-bit memory. This defaults to `false`.
-    * `:wasm_component_model` - Whether or not to use the WebAssembly component model. This defaults to `true`.
+    * `:wasm_component_model` - The SNIF host supports core WebAssembly modules only.
     * `:parallel_compilation` - Whether Wasmtime can use multiple threads when compiling Wasm.
     * `:memory_reservation` - Initial virtual address space to reserve for each linear memory, in bytes.
     * `:memory_guard_size` - Size of the unmapped guard region around a linear memory, in bytes.
@@ -36,7 +36,7 @@ defmodule Wasmex.EngineConfig do
             cranelift_opt_level: :none,
             wasm_backtrace_details: false,
             memory64: false,
-            wasm_component_model: true,
+            wasm_component_model: false,
             debug_info: false,
             parallel_compilation: nil,
             memory_reservation: nil,

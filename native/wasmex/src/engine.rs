@@ -1,4 +1,4 @@
-use rustler::{Binary, Error, NifResult, NifStruct, OwnedBinary, Resource, ResourceArc};
+use rustler::{Binary, Error, NifStruct, OwnedBinary, Resource, ResourceArc};
 use std::ops::Deref;
 use std::sync::Mutex;
 use wasmtime::{Config, Engine, WasmBacktraceDetails};
@@ -15,7 +15,6 @@ pub struct ExEngineConfig {
     wasm_backtrace_details: bool,
     cranelift_opt_level: rustler::Atom,
     memory64: bool,
-    wasm_component_model: bool,
     debug_info: bool,
     parallel_compilation: Option<bool>,
     memory_reservation: Option<u64>,
@@ -62,19 +61,6 @@ pub fn precompile_module<'a>(
     Ok(OwnedBinary::from_slice(&serialized_module).release(env))
 }
 
-#[rustler::nif(name = "engine_precompile_component", schedule = "DirtyCpu")]
-pub fn precompile_component<'a>(
-    env: rustler::Env<'a>,
-    engine_resource: ResourceArc<EngineResource>,
-    bytes: Binary<'a>,
-) -> NifResult<Binary<'a>> {
-    let engine = unwrap_engine(engine_resource)?;
-    let artifact = engine
-        .precompile_component(bytes.as_slice())
-        .map_err(|err| Error::Term(Box::new(format!("Could not precompile component: {err}"))))?;
-    Ok(OwnedBinary::from_slice(&artifact).release(env))
-}
-
 pub(crate) fn engine_config(engine_config: ExEngineConfig) -> Config {
     let backtrace_details = match engine_config.wasm_backtrace_details {
         true => WasmBacktraceDetails::Enable,
@@ -93,7 +79,7 @@ pub(crate) fn engine_config(engine_config: ExEngineConfig) -> Config {
     config.wasm_backtrace_details(backtrace_details);
     config.cranelift_opt_level(cranelift_opt_level);
     config.wasm_memory64(engine_config.memory64);
-    config.wasm_component_model(engine_config.wasm_component_model);
+    config.strategy(wasmtime::Strategy::Cranelift);
     config.debug_info(engine_config.debug_info);
     config.epoch_interruption(true);
 

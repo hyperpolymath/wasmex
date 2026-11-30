@@ -1,3 +1,7 @@
+# SNIF host profile
+
+On the `snif-wasmtime-patched` branch, Wasmex builds its Rust NIF from source and runs freestanding core WebAssembly modules with Cranelift. WASI, components, pipes and Winch are unavailable. The exact Wasmtime version is pinned in `native/wasmex/Cargo.toml`. The upstream documentation below also describes features available in the full upstream distribution.
+
 <p align="center">
   <img width="300" src="./logo.svg" alt="Wasmex logo">
 </p>
